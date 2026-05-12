@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "DesKontroler Media Bridge",
+  "description": "Contrôle YouTube Music, YouTube et Twitch depuis DesKontroler",
+  "version": "1.4.0",
+  "permissions": ["tabs", "tabCapture", "scripting"],
+  "host_permissions": [
+    "https://music.youtube.com/*",
+    "https://www.youtube.com/*",
+    "https://www.twitch.tv/*",
+    "http://localhost:*/*",
+    "http://192.168.1.44:8080/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://music.youtube.com/*"],
+      "js": ["content-ytm.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content-youtube.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content-twitch.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["http://localhost:*/*", "http://192.168.1.44:8080/*"],
+      "js": ["content-dashboard.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

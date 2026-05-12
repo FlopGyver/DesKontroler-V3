@@ -1,0 +1,64 @@
+# ══════════════════════════════════════════════════════════════
+#  .gitignore — deskontroler_app (Vue 3 + Vite + Express)
+# ══════════════════════════════════════════════════════════════
+
+# ── Dépendances ───────────────────────────────────────────────
+node_modules/
+
+# ── Builds ────────────────────────────────────────────────────
+dist/
+dist-ssr/
+.output/
+
+# ── Fichiers de configuration SENSIBLES ───────────────────────
+# ⚠ Ces fichiers contiennent des credentials réels — ne jamais commiter
+# → Copier les .example.* correspondants et remplir avec vos valeurs
+config/config.json
+config/spools.json
+Python/config.ini
+
+# ── Certificats SSL ───────────────────────────────────────────
+# Générés localement avec mkcert — ne JAMAIS commiter la clé privée
+certs/
+*.pem
+*.key
+*.p12
+
+# ── Environnement ─────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+
+# ── Logs ──────────────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Éditeur ───────────────────────────────────────────────────
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.swp
+
+# ── TypeScript ────────────────────────────────────────────────
+*.tsbuildinfo
+
+# ── PyInstaller (bridge Windows) ──────────────────────────────
+Python/build/
+Python/dist/
+Python/*.spec
+
+# ── Fichiers temporaires ──────────────────────────────────────
+*.tmp
+*.bak

@@ -1,0 +1,5 @@
+paho-mqtt>=2.0.0
+pycaw>=20230407
+comtypes>=1.1.0
+# Corsair (optionnel — nécessite iCUE installé)
+cuesdk>=1.0.0

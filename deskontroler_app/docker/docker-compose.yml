@@ -1,0 +1,19 @@
+version: '3.9'
+
+services:
+  deskontroler:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: deskontroler
+    restart: unless-stopped
+    ports:
+      - "8080:3001"
+    volumes:
+      - ../config:/app/config   # config.json persisté hors conteneur
+    environment:
+      NODE_ENV: production
+      # Fallback si config.json absent (sera écrasé depuis /settings)
+      VITE_WEATHER_API_KEY: ${VITE_WEATHER_API_KEY:-}
+      VITE_HA_BASE_URL:     ${VITE_HA_BASE_URL:-}
+      VITE_HA_TOKEN:        ${VITE_HA_TOKEN:-}

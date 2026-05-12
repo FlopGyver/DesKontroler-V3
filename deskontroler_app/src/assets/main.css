@@ -1,0 +1,205 @@
+@import './base.css';
+
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:         #030508;
+  --surface:    rgba(11, 13, 17, 0.65);
+  --card:       rgba(15, 17, 21, 0.72);
+  --card-hover: rgba(22, 25, 32, 0.85);
+  --border:     rgba(255,255,255,.09);
+  --border-hi:  rgba(255,255,255,.16);
+
+  /* Accent émeraude */
+  --emerald:      #0fd46b;
+  --emerald-dim:  rgba(15,212,107,.18);
+  --emerald-glow: rgba(15,212,107,.35);
+
+  /* Texte */
+  --ink:    #edf0f7;
+  --muted:  #9baabb;
+  --faint:  #6b8095;
+
+  /* Status */
+  --ok:     #10b981;
+  --warn:   #f59e0b;
+  --danger: #ef4444;
+
+  /* Dimensions */
+  --navbar-h:  58px;
+  --radius:    16px;
+  --radius-sm: 10px;
+  --gap:       8px;
+  --t:         .2s ease;
+
+  /* Tile colors (RGB pour rgba()) */
+  --sky-rgb:    56, 189, 248;
+  --cyan-rgb:   34, 211, 238;
+  --green-rgb:  15, 212, 107;
+  --violet-rgb: 167, 139, 250;
+  --amber-rgb:  251, 191, 36;
+  --rose-rgb:   251, 113, 133;
+}
+
+/* ══════════════════════════════════════════
+   GLASS SYSTEM
+   ══════════════════════════════════════════ */
+
+/* Tuile verre générique — surcharger --tile-rgb */
+.glass {
+  background:
+    linear-gradient(135deg, rgba(var(--tile-rgb), .16) 0%, rgba(var(--tile-rgb), .07) 60%, transparent 100%),
+    rgba(5, 7, 14, 0.74);
+  border: 1px solid rgba(var(--tile-rgb), .28);
+  box-shadow:
+    0 4px 20px rgba(0,0,0,.55),
+    0 0 0 1px rgba(var(--tile-rgb), .10),
+    inset 0 1px 0 rgba(255,255,255,.07);
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  contain: layout style;
+}
+
+/* Reflet horizontal en haut (effet verre) */
+.glass::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.045) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 0;
+  border-radius: inherit;
+}
+
+/* Ligne glow en haut */
+.glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 8%; right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--tile-rgb), .55) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Couleurs par tuile */
+.tile-sky    { --tile-rgb: var(--sky-rgb); }
+.tile-cyan   { --tile-rgb: var(--cyan-rgb); }
+.tile-green  { --tile-rgb: var(--green-rgb); }
+.tile-violet { --tile-rgb: var(--violet-rgb); }
+.tile-amber  { --tile-rgb: var(--amber-rgb); }
+.tile-rose   { --tile-rgb: var(--rose-rgb); }
+
+/* ── Icon chip (icône dans un carré coloré) ── */
+.icon-chip {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: rgba(var(--tile-rgb), .18);
+  border: 1px solid rgba(var(--tile-rgb), .28);
+  display: flex; align-items: center; justify-content: center;
+  color: rgb(var(--tile-rgb));
+  flex-shrink: 0;
+}
+
+/* ── Galaxy background ───────────────────────────────────── */
+.galaxy-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: #010609;
+}
+
+/* ── Layout app ─────────────────────────────────────────── */
+.app-shell {
+  display: grid;
+  grid-template-rows: auto 1fr;   /* navbar prend sa hauteur naturelle */
+  height: 100%;
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+/* ── Navbar — tuile flottante ─────────────────────────────── */
+.topnav {
+  display: flex;
+  align-items: center;
+  height: var(--navbar-h);
+  margin: 15px 15px 0;
+  border-radius: var(--radius);
+  background: rgba(8, 10, 18, 0.92);
+  border: 1px solid rgba(255,255,255,.09);
+  padding: 0 1.1rem;
+  position: relative;
+  z-index: 100;
+  gap: .9rem;
+  box-shadow:
+    0 4px 24px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ── Page container ──────────────────────────────────────── */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  padding: var(--gap);
+  gap: var(--gap);
+}
+
+/* ── Boutons génériques ──────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: .4rem; padding: .5rem 1rem;
+  border-radius: var(--radius-sm); border: none;
+  font-weight: 600; font-size: .9rem;
+  transition: all var(--t); cursor: pointer;
+}
+.btn-primary   { background: var(--emerald); color: #031a0e; }
+.btn-primary:hover { background: #14f07a; }
+.btn-ghost     { background: rgba(20, 24, 38, 0.72); color: var(--muted);
+                  border: 1px solid rgba(255,255,255,.12);
+                  box-shadow: 0 2px 8px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05); }
+.btn-ghost:hover { background: rgba(30, 35, 54, 0.80); color: var(--ink);
+                   box-shadow: 0 4px 14px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); }
+.btn-danger    { background: rgba(239,68,68,.1); color: var(--danger); border: 1px solid rgba(239,68,68,.2); }
+.btn-danger:hover { background: rgba(239,68,68,.2); }
+.btn:active    { transform: scale(.97); }
+.btn:disabled  { opacity: .35; cursor: not-allowed; transform: none; }
+
+/* ── Transitions pages ───────────────────────────────────── */
+.page-enter-active, .page-leave-active { transition: opacity .18s ease, transform .18s ease; }
+.page-enter-from  { opacity: 0; transform: translateY(6px); }
+.page-leave-to    { opacity: 0; transform: translateY(-4px); }
+.slide-fade-enter-active, .slide-fade-leave-active { transition: opacity .22s ease, transform .22s ease; }
+.slide-fade-enter-from { opacity: 0; transform: translateY(5px); }
+.slide-fade-leave-to   { opacity: 0; transform: translateY(-4px); }
+
+/* ── Modal ───────────────────────────────────────────────── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,.8);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-box {
+  background: rgba(10, 12, 20, 0.96);
+  border: 1px solid var(--border-hi);
+  border-radius: 18px; padding: 1.4rem;
+  width: min(400px, 94vw);
+  box-shadow: 0 32px 64px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }

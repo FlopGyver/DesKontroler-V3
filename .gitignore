@@ -1,0 +1,74 @@
+# ══════════════════════════════════════════════════════════════
+#  .gitignore — DesKontroler V3 (racine du repo)
+# ══════════════════════════════════════════════════════════════
+
+# ── Outils & IDE ──────────────────────────────────────────────
+.claude/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# ── Dépendances Node ──────────────────────────────────────────
+**/node_modules/
+
+# ── Builds ────────────────────────────────────────────────────
+**/dist/
+**/dist-ssr/
+**/.output/
+
+# ── Environnements ────────────────────────────────────────────
+**/.env
+**/.env.local
+**/.env.*.local
+**/*.env
+
+# ── Certificats & clés privées ────────────────────────────────
+**/certs/
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# ── Fichiers de configuration sensibles ───────────────────────
+# config.json contient : MQTT password, HA token, API keys, IPs internes
+deskontroler_app/config/config.json
+
+# ── Logs ──────────────────────────────────────────────────────
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ── Archives & binaires ───────────────────────────────────────
+*.tar.gz
+*.zip
+*.7z
+*.rar
+
+# ── Dossiers à ne pas versionner ─────────────────────────────
+# Ancien projet (repo git séparé)
+VueJS/
+
+# SDK tiers — géré séparément si besoin
+cue-sdk-python-master/
+
+# ── Fichiers temporaires ──────────────────────────────────────
+*.tmp
+*.bak
+*.swp
+*.sw?
+*.suo
+*.sln
+*.njsproj
+*.ntvs*
+
+# ── Python ────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
+.venv/
+*.egg-info/

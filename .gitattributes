@@ -1,0 +1,19 @@
+# Normalisation des fins de ligne — Windows compatible
+* text=auto eol=lf
+
+# Fichiers binaires — pas de conversion
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.svg  text eol=lf
+*.woff binary
+*.woff2 binary
+*.ttf  binary
+*.eot  binary
+
+# Scripts shell — toujours LF
+*.sh   text eol=lf
+
+# Windows — toujours CRLF si nécessaire (aucun ici)
